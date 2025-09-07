@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Cart Quantity</title>
+    </head>
+    <body>
+
+<!-- *************************** -->
+        <button onclick="
+            console.log(`Cart quantity: ${cartQuantiy}`);
+        ">Show Quantity
+        </button>
+
+        <button onclick="
+            if (cartQuantiy + 1 > maximumQuantity){
+                alert('The cart is Full');
+            }
+            else{
+                cartQuantiy += 1;
+                console.log(`Cart quantity: ${cartQuantiy}`);
+            }
+        ">Add to Cart</button>
+
+        <button onclick ="
+            if (cartQuantiy + 2 > maximumQuantity){
+                alert('The cart is Full');
+            }
+            else{
+                cartQuantiy += 2;
+                console.log(`Cart quantity: ${cartQuantiy}`);
+            }
+        ">+2</button>
+
+        <button onclick="
+            if (cartQuantiy + 3 > maximumQuantity){
+                alert('The cart is Full');
+            }
+            else{
+                cartQuantiy += 3;
+                console.log(`Cart quantity: ${cartQuantiy}`);
+            }
+        ">+3</button>
+        
+        <button onclick = "
+            cartQuantiy = 0;
+            console.log('Cart was Reset')
+            console.log(`Cart quantity: ${cartQuantiy}`);
+        ">Reset Cart</button>
+            
+        <button onclick="
+            if (cartQuantiy > 0){
+                cartQuantiy-=1;
+                console.log('Remove success');
+                console.log(`Cart quantity: ${cartQuantiy}`);
+            }
+            else{
+                alert('Not enough cart');
+            }
+        ">Remove Cart</button>
+<!-- *************************** -->
+
+        <script>
+            let cartQuantiy = 0;
+            const maximumQuantity = 10;
+        </script>
+    </body>

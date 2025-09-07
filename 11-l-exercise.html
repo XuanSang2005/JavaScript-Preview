@@ -1,0 +1,47 @@
+<html>
+  <head>
+    <title>Min Max</title>
+  </head>
+  <body>
+        <input
+            placeholder="Input an array"
+            class="js-input-min"
+            value="12,3,4,5"  
+            onkeydown="
+                handlekeydown(event);
+            "
+        >
+        <button onclick="handleClick()">Find Min Value</button>
+
+        <p class="js-result">Min: </p>
+
+    <script>
+        function handlekeydown(event){
+            if (event.key == 'Enter'){
+                handleClick();
+            }
+        }
+
+        function handleClick() {
+            const inputElement = document.querySelector('.js-input-min');
+            const inputValue = inputElement.value;             // "12,3,4,5"
+            const array = inputValue.split(',').map(Number);   // [12, 3, 4, 5]
+            findMinValue(array);
+        }
+
+        function findMinValue(array) {
+            console.log(array); // in ra mảng số
+
+            let min = array[0];  // dùng phần tử đầu làm giá trị khởi đầu
+            for (let i = 1; i < array.length; i++) {
+            if (array[i] < min) {
+                min = array[i];
+            }
+            }
+
+            document.querySelector('.js-result').innerHTML = `Min: ${min}`;
+        }
+
+    </script>
+  </body>
+</html>

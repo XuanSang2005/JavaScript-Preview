@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Rock Paper Scissors</title>
+        <style>
+
+            .grid{
+                display: grid;
+                grid-template-columns: 120px 120px 120px;
+                align-items: center;
+                gap: 10px;
+            }
+            button img{
+                height: 60px;
+                width: 60px;
+            }
+            .grid button{
+                background-color: black;
+                height: 120px;
+                width: 120px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                border-radius: 60px;
+                border: 2px;
+                border-color: white;
+                border-style: solid;
+                margin-bottom: 20px;
+            }
+            body {
+            background-color: black;
+            color: white; /* chuyển chữ sang trắng cho dễ đọc */
+            font-family: Arial, sans-serif; /* tùy chọn: cho font đẹp hơn */
+            }
+            .reset-button,
+            .auto-play-button{
+                width: 100px;
+                height: 40px;
+                
+            }
+            .js-move img{
+                width: 40px;
+            }
+            .js-result{
+                font-size: 25px;
+                font-weight: bold;
+            }
+            .js-score{
+                padding-top: 20px;
+                margin-top: 20px;
+                font-size: 15px;
+            }
+
+
+                /* ==== Animation float ==== */
+                @keyframes float {
+                0%, 100%   { transform: translateY(0); }
+                50%        { transform: translateY(-15px); }
+                }
+
+                /* Áp dụng animation cho tất cả img trong button */
+                .grid button img {
+                animation: float 2s ease-in-out infinite;
+                }
+
+                /* Stagger delay để mỗi icon nhấp nhô lệch pha */
+                .grid > div:nth-child(1) img { animation-delay: 0s; }
+                .grid > div:nth-child(2) img { animation-delay: 0.3s; }
+                .grid > div:nth-child(3) img { animation-delay: 0.6s; }
+            </style>
+
+
+    </head>
+    <body>
+        <p style="
+            font-size: 28px;    
+            font-weight: bold;
+        ">Rock Paper Scissors</p>
+
+        <div class = "grid">
+            <div>
+                <button class ="rock" onclick = "
+                        computerMove= pickComputerMove();
+                        personMove = 'rock';
+                        compare(personMove, computerMove);
+                    ">
+                    <img src="rock_paper_scissors/rock-emoji.png">
+                </button>                
+            </div>
+
+            <div>
+                <button onclick="
+                        computerMove= pickComputerMove();
+                        personMove = 'paper';
+                        compare(personMove, computerMove);
+                    ">
+                    <img src="rock_paper_scissors/paper-emoji.png">
+                </button>                            
+            </div>
+
+            <div>
+                <button onclick="
+                    computerMove= pickComputerMove();
+                    personMove = 'scissors';
+                    compare(personMove, computerMove);
+                ">
+                    <img src="rock_paper_scissors/scissors-emoji.png">
+                </button>                            
+            </div>
+
+        </div>
+
+        <p class ="js-result"></p>
+
+        <p class ="js-move"></p>
+
+        <p class ="js-score"></p>       
+
+        <button onclick="
+            score.wins = 0;
+            score.loses = 0;
+            score.ties = 0;
+            localStorage.removeItem('score');
+            updateScoreElement();
+            document.querySelector('.js-move').innerHTML = '';
+            document.querySelector('.js-result').innerHTML = '';
+        " class="reset-button">Reset Score</button>
+
+        <button class="auto-play-button js-auto-play-button">Auto Play</button>
+
+
+
+
+
+        <script src="scripts/12-rock-paper-scissors.js">
+
+        </script>
+    </body>
+</html>

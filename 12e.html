@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Add to Cart</title>
+        <style>
+            .input-button{
+                width:100px;
+                height:50x;
+            }
+        </style>
+    </head>
+    <body>
+        <button class="input-button" onclick="
+            addToCartCheck();
+            setTimeout(function(){
+                document.querySelector('.js-added').innerHTML= ``;
+            },3000);
+        ">Add to cart</button>
+
+        <p class = "js-added"></p>
+        <script>
+            function addToCartCheck(){
+                document.querySelector('.js-added').innerHTML = `Added`; 
+            }
+
+            
+        </script>
+    </body>
+</html>

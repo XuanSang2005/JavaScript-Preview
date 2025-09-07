@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Rock Paper Scissors</title>
+    </head>
+    <body>
+        <p>Rock Paper Scissors</p>
+        <button onclick = "
+            computerMove= pickComputerMove();
+            let result = '';
+            let personMove = 'rock';
+            result = compare(computerMove, personMove);
+            alert(`You picked rock. Computer picked ${computerMove}. ${result}`);
+        ">Rock</button>
+             
+        <button onclick="
+            computerMove = pickComputerMove();
+
+            result = '';
+
+            if (computerMove === 'rock'){
+                result = 'You win';    
+            }
+            else if (computerMove === 'paper'){
+                result = 'Tie.';
+            }
+            else if (computerMove === 'scissors'){
+                result = 'You lose.';
+            }
+
+            alert(`You picked paper. Computer picked ${computerMove}. ${result}`);
+        ">Paper</button>            
+        <button onclick ="
+            computerMove= pickComputerMove();
+            
+            result = '';
+
+            if (computerMove === 'rock'){
+                result = 'You lose';    
+            }
+            else if (computerMove === 'paper'){
+                result = 'You win';
+            }
+            else if (computerMove === 'scissors'){
+                result = 'Tie.';
+            }
+
+            alert(`You picked Scissors. Computer picked ${computerMove}. ${result}`);
+        ">Scissors</button>
+
+        <script>
+            let computerMove = '';
+            function pickComputerMove(){
+                const randomNumber = Math.random();
+                if (randomNumber >= 0 && randomNumber < 1/3){
+                    computerMove = 'rock';
+                }
+                else if (randomNumber > 1/3 && randomNumber < 2/3){
+                    computerMove = 'paper';
+                }
+                else{
+                    computerMove = 'scissors';
+                } 
+
+                return computerMove;
+            }
+            function compare(personMove,computerMove){
+                if (personMove == 'rock'){
+                    if (computerMove == 'paper') console.log('You lose.')
+                    if (computerMove == 'rock') console.log('Tie.')
+                    if (computerMove == 'scissors') console.log('You win.')
+                }
+                if (personMove == 'paper'){
+                    if (computerMove == 'paper') console.log('Tie.')
+                    if (computerMove == 'rock') console.log('You win.')
+                    if (computerMove == 'scissors') console.log('You lose.')
+                }
+                if (personMove == 'scissors'){
+                    if (computerMove == 'paper') console.log('You win.')
+                    if (computerMove == 'rock') console.log('You lose.')
+                    if (computerMove == 'scissors') console.log('Tie.')
+                }
+            }
+        </script>
+    </body>
+</html>

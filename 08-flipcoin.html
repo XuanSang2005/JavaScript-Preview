@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Flip Coin Game</title>
+  </head>
+  <body>
+    <button onclick="
+        personChoice = 'heads';
+        playgame(personChoice);
+    ">heads</button>
+    <button onclick="
+        personChoice = 'tails';
+        playgame(personChoice);
+    ">tails</button>
+
+    <script>
+        let score = JSON.parse(localStorage.getItem('score'));
+        if (score == null){
+            score = {
+                wins : 0,
+                loses : 0,
+            };
+        }
+        let personChoice = '';
+        function playgame(personChoice){
+            let result = '';
+            const randomNumber = Math.random();
+            const computerChoice = randomNumber < 0.5 ? 'heads' : 'tails';
+            result = (personChoice === computerChoice) ? 'You win!' : 'You lose!';
+            (result === 'You win!') ? score.wins+=1 : score.loses+=1;
+            alert(`${result}
+Wins: ${score.wins}
+Loses: ${score.loses}`);
+            localStorage.setItem('score', JSON.stringify(score));
+        }
+    </script>
+  </body>
+</html>

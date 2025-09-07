@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Cart Quantity</title>
+    </head>
+    <body>
+
+<!-- *************************** -->
+        <button onclick="
+            console.log(`Cart quantity: ${cartQuantiy}`);
+            cartQuantity(); 
+        ">Show Quantity
+        </button>
+
+        <button onclick="
+            if (cartQuantiy + 1 > maximumQuantity){
+                alert('The cart is Full');
+            }
+            else{
+                cartQuantiy += 1;
+                console.log(`Cart quantity: ${cartQuantiy}`);
+                cartQuantity(); 
+            }
+        ">Add to Cart</button>
+
+        <button onclick ="
+            if (cartQuantiy + 2 > maximumQuantity){
+                alert('The cart is Full');
+            }
+            else{
+                cartQuantiy += 2;
+                console.log(`Cart quantity: ${cartQuantiy}`);
+                cartQuantity(); 
+            }
+        ">+2</button>
+
+        <button onclick="
+            if (cartQuantiy + 3 > maximumQuantity){
+                alert('The cart is Full');
+            }
+            else{
+                cartQuantiy += 3;
+                console.log(`Cart quantity: ${cartQuantiy}`);
+                cartQuantity(); 
+            }
+        ">+3</button>
+        
+        <button onclick = "
+            cartQuantiy = 0;
+            console.log('Cart was Reset')
+            console.log(`Cart quantity: ${cartQuantiy}`);
+            cartQuantity(); 
+        ">Reset Cart</button>
+            
+        <button onclick="
+            if (cartQuantiy > 0){
+                cartQuantiy-=1;
+                console.log('Remove success');
+                console.log(`Cart quantity: ${cartQuantiy}`);
+            }
+            else{
+                alert('Not enough cart');
+            }
+            cartQuantity(); 
+            
+        ">Remove Cart</button>
+
+        <p class = "js-script"></p>
+<!-- *************************** -->
+
+        <script>
+            function cartQuantity() {
+                document.querySelector('.js-script').innerHTML = `Cart quantity: ${cartQuantiy}`;
+            }
+            let cartQuantiy = 0;
+            const maximumQuantity = 10;
+        </script>
+    </body>
+</html>
